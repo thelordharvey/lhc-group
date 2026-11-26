@@ -3,7 +3,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import logoUrl from "@/assets/lhc-logo.png";
 import { FaqChat } from "@/components/FaqChat";
 import { SiteControls } from "@/components/SiteControls";
+import { MobileHeader } from "@/components/MobileHeader";
 import { CoachingVideo } from "@/components/CoachingVideo";
+import { HeroLogoArt } from "@/components/HeroLogoArt";
 import { useSiteSettings } from "@/lib/site-settings";
 import { Brain, Map, ShieldCheck, TrendingUp } from "lucide-react";
 
@@ -150,7 +152,8 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <nav className="fixed inset-x-0 top-0 z-50 px-5 pt-4">
+      <MobileHeader page="home" instagramUrl={INSTAGRAM_URL} />
+      <nav className="fixed inset-x-0 top-0 z-50 px-5 pt-4 max-sm:hidden">
         <div className="mx-auto grid max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-3 sm:flex sm:flex-wrap sm:justify-between">
           <a
             href="#top"
@@ -165,22 +168,22 @@ function Index() {
           </a>
 
           <div className="order-last col-span-3 flex min-w-0 max-w-full items-center rounded-2xl liquid-glass p-1.5 shadow-lg sm:order-none sm:col-span-1">
-            <ul className="flex min-w-0 flex-1 gap-1 max-sm:grid max-sm:grid-cols-6 max-sm:gap-1.5 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <ul className="flex min-w-0 flex-1 gap-1 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {navLinks.map((l) =>
                 l.isLink ? (
-                  <li key={t(l.label)} className="max-sm:col-span-2 max-sm:[&:nth-child(n+4)]:col-span-3">
+                  <li key={t(l.label)}>
                     <Link
                       to="/proof"
-                      className="block rounded-xl px-4 py-2 text-[15px] text-muted-foreground transition-colors hover:brightness-125 hover:text-foreground max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:justify-center max-sm:border max-sm:border-border max-sm:bg-secondary/70 max-sm:px-1 max-sm:text-[length:clamp(13px,3.7vw,15px)] max-sm:font-semibold max-sm:text-foreground max-sm:active:bg-primary max-sm:active:text-primary-foreground"
+                      className="block rounded-xl px-4 py-2 text-[15px] text-muted-foreground transition-colors hover:brightness-125 hover:text-foreground"
                     >
                       {t(l.label)}
                     </Link>
                   </li>
                 ) : (
-                  <li key={t(l.label)} className="max-sm:col-span-2 max-sm:[&:nth-child(n+4)]:col-span-3">
+                  <li key={t(l.label)}>
                     <a
                       href={l.href}
-                      className="block rounded-xl px-4 py-2 text-[15px] text-muted-foreground transition-colors hover:brightness-125 hover:text-foreground max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:justify-center max-sm:border max-sm:border-border max-sm:bg-secondary/70 max-sm:px-1 max-sm:text-[length:clamp(13px,3.7vw,15px)] max-sm:font-semibold max-sm:text-foreground max-sm:active:bg-primary max-sm:active:text-primary-foreground"
+                      className="block rounded-xl px-4 py-2 text-[15px] text-muted-foreground transition-colors hover:brightness-125 hover:text-foreground"
                     >
                       {t(l.label)}
                     </a>
@@ -188,11 +191,10 @@ function Index() {
                 ),
               )}
             </ul>
-            <SiteControls className="max-sm:hidden" />
+            <SiteControls />
           </div>
 
-          <div className="flex items-center justify-end gap-2 max-sm:col-span-2">
-            <SiteControls className="h-11 rounded-2xl border border-border px-1 liquid-glass shadow-lg sm:hidden" />
+          <div className="flex items-center justify-end gap-2">
             <a
               href={INSTAGRAM_URL}
               target="_blank"
@@ -249,8 +251,9 @@ function Index() {
         )}
       </nav>
 
-      <header id="top" className="relative overflow-hidden px-5 pt-52 pb-16 sm:pt-40">
+      <header id="top" className="relative overflow-hidden px-5 pt-40 pb-16">
         <div className="blob animate-blob left-[-160px] top-[-140px] h-[540px] w-[540px] bg-primary/20" />
+        <HeroLogoArt />
         <div className="relative mx-auto max-w-3xl text-center">
           <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-primary">
              {t("Forex coaching group")}
@@ -291,7 +294,7 @@ function Index() {
         </div>
       </header>
 
-      <section id="method" className="relative px-5 py-16 max-sm:scroll-mt-32">
+      <section id="method" className="relative px-5 py-16 max-sm:scroll-mt-6">
         <div className="mx-auto max-w-6xl">
           <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-primary">{t("The method") }</p>
           <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
@@ -316,7 +319,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="process" className="relative px-5 py-16 max-sm:scroll-mt-32">
+      <section id="process" className="relative px-5 py-16 max-sm:scroll-mt-6">
         <div className="mx-auto max-w-6xl">
           <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-primary">{t("Process") }</p>
           <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
@@ -339,7 +342,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="courses" className="relative px-5 py-16 max-sm:scroll-mt-32">
+      <section id="courses" className="relative px-5 py-16 max-sm:scroll-mt-6">
         <div className="mx-auto max-w-6xl">
           <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-primary">{t("Courses") }</p>
           <h2 className="mt-3 max-w-xl text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
@@ -401,7 +404,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="coaching" className="px-5 pb-20 max-sm:scroll-mt-48">
+      <section id="coaching" className="px-5 pb-20 max-sm:scroll-mt-24">
         <div className="mx-auto max-w-6xl rounded-3xl liquid-glass liquid-glass-sheen p-8 text-center sm:p-14">
           <h2 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
              {t("Ready for consistent execution?")}

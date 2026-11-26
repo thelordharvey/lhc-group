@@ -1,12 +1,11 @@
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteSettings } from "@/lib/site-settings";
-import { cn } from "@/lib/utils";
 
-export function SiteControls({ className = "" }: { className?: string }) {
+export function SiteControls() {
   const { theme, setTheme, language, setLanguage } = useSiteSettings();
   return (
-    <div className={cn("flex shrink-0 items-center justify-end gap-1 border-l border-border pl-1.5", className)}>
+    <div className="flex shrink-0 items-center justify-end gap-1 border-l border-border pl-1.5">
       <Button type="button" variant="ghost" size="icon" title={theme === "dark" ? "Switch to light appearance" : "Switch to dark appearance"} aria-label={theme === "dark" ? "Switch to light appearance" : "Switch to dark appearance"} onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="order-last h-9 w-9 rounded-lg text-foreground hover:bg-secondary hover:text-foreground">
         <span key={theme} className="grid place-items-center animate-in fade-in zoom-in-90 duration-300 motion-reduce:animate-none">
           {theme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
