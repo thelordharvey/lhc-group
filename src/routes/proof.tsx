@@ -115,22 +115,23 @@ function ProofPage() {
           </Link>
 
           <div className="order-last col-span-3 flex min-w-0 max-w-full items-center rounded-2xl liquid-glass p-1.5 shadow-lg sm:order-none sm:col-span-1">
-            <ul className="flex min-w-0 flex-1 gap-1 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <ul className="flex min-w-0 flex-1 gap-1 max-sm:grid max-sm:grid-cols-6 max-sm:gap-1.5 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {navLinks.map((l) => (
-                <li key={t(l.label)}>
+                <li key={t(l.label)} className="max-sm:col-span-2">
                   <Link
                     to={l.href as "/"}
-                    className="block rounded-xl px-4 py-2 text-[15px] text-muted-foreground transition-colors hover:brightness-125 hover:text-foreground"
+                    className="block rounded-xl px-4 py-2 text-[15px] text-muted-foreground transition-colors hover:brightness-125 hover:text-foreground max-sm:flex max-sm:min-h-11 max-sm:items-center max-sm:justify-center max-sm:border max-sm:border-border max-sm:bg-secondary/70 max-sm:px-1 max-sm:text-[length:clamp(13px,3.7vw,15px)] max-sm:font-semibold max-sm:text-foreground max-sm:active:bg-primary max-sm:active:text-primary-foreground"
                   >
                     {t(l.label)}
                   </Link>
                 </li>
               ))}
             </ul>
-            <SiteControls />
+            <SiteControls className="max-sm:hidden" />
           </div>
 
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center justify-end gap-2 max-sm:col-span-2">
+            <SiteControls className="h-11 rounded-2xl border border-border px-1 liquid-glass shadow-lg sm:hidden" />
             <a
               href={INSTAGRAM_URL}
               target="_blank"
@@ -175,7 +176,7 @@ function ProofPage() {
         )}
       </nav>
 
-      <main className="px-5 pt-40 pb-20 sm:pt-32">
+      <main className="px-5 pt-52 pb-20 sm:pt-32">
         <div className="relative mx-auto max-w-5xl">
           <header className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-medium text-primary">LHC FOREX · {language === "fr" ? "RETOURS & PROGRESSION" : "FEEDBACK & PROGRESS"}</p>
