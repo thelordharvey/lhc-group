@@ -129,6 +129,12 @@ const COURSES = [
   },
 ];
 
+// Announced offers: not on sale yet, so no price or sign-up button.
+const UPCOMING_COURSES = [
+  { id: "indicators", title: "LHC Strategy Indicators" },
+  { id: "strategy-monthly", title: "Monthly Strategy Access Subscription" },
+];
+
 function CheckIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
@@ -397,6 +403,17 @@ function Index() {
                     <InstagramIcon className="h-4 w-4" />
                     {t(c.cta)}
                   </a>
+                </article>
+              ))}
+              {UPCOMING_COURSES.map((c) => (
+                <article key={c.id} className="rounded-2xl liquid-glass liquid-glass-sheen p-6 sm:p-8">
+                  <span className="inline-flex rounded-full border border-primary px-3 py-1 text-[12px] font-semibold uppercase tracking-[1.5px] text-primary">
+                    {t("Coming soon")}
+                  </span>
+                  <h3 className="mt-4 text-xl font-bold">{t(c.title)}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                    {t("Details will be announced soon.")}
+                  </p>
                 </article>
               ))}
             </div>

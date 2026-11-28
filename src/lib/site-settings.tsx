@@ -30,6 +30,8 @@ const french: Record<string, string> = {
   "1-on-1 Coaching Program": "Coaching individuel", "Tailored Strategy Access": "Accès à une stratégie sur mesure",
   "Personalized trading plan built around your schedule": "Plan de trading personnalisé selon votre emploi du temps", "Daily trade recap call with your coach": "Appel quotidien avec votre coach pour faire le bilan des trades", "Risk and psychology review every session": "Bilan du risque et de la psychologie à chaque séance", "Direct feedback on your journal and setups": "Retours directs sur votre journal et vos configurations",
   "Strategy matched to your daily routine": "Stratégie adaptée à votre quotidien", "Private group with daily trade recaps": "Groupe privé avec bilans de trades quotidiens", "Curated market information and setups": "Informations de marché et configurations sélectionnées", "Community accountability and Q&A": "Suivi collectif et questions-réponses",
+  "Coming soon": "À venir", "Details will be announced soon.": "Les détails seront annoncés prochainement.",
+  "LHC Strategy Indicators": "Indicateurs de la stratégie LHC", "Monthly Strategy Access Subscription": "Abonnement Strategy Access mensuel",
   "Apply for 1-on-1": "Postuler au coaching individuel", "Join the private group": "Rejoindre le groupe privé", "or": "ou", "month": "mois",
   "Ready for consistent execution?": "Prêt à trader avec régularité ?", "Send a DM on Instagram and a LHC Forex coach will answer with your next step toward long-term financial growth.": "Envoyez un message sur Instagram : un coach LHC Forex vous indiquera la prochaine étape vers une progression durable.",
   "Coaching group": "Groupe de coaching",
