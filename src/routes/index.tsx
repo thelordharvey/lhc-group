@@ -129,10 +129,10 @@ const COURSES = [
   },
 ];
 
-// Announced offers: not on sale yet, so no price or sign-up button.
+// Announced offers: priced, tagged "Coming soon", no sign-up button yet.
 const UPCOMING_COURSES = [
-  { id: "indicators", title: "LHC Strategy Indicators" },
-  { id: "strategy-monthly", title: "Monthly Strategy Access Subscription" },
+  { id: "indicators", title: "LHC Strategy Indicators", price: 35, monthly: false },
+  { id: "strategy-monthly", title: "Monthly Strategy Access Subscription", price: 25, monthly: true },
 ];
 
 function CheckIcon({ className }: { className?: string }) {
@@ -411,6 +411,10 @@ function Index() {
                     {t("Coming soon")}
                   </span>
                   <h3 className="mt-4 text-xl font-bold">{t(c.title)}</h3>
+                  <div className="mt-2 flex flex-wrap items-baseline gap-x-1">
+                    <span className="text-2xl font-bold text-primary">${c.price}</span>
+                    {c.monthly && <span className="text-[14px] text-foreground">/{t("month")}</span>}
+                  </div>
                   <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
                     {t("Details will be announced soon.")}
                   </p>
