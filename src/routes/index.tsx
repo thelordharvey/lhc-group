@@ -127,13 +127,10 @@ const COURSES = [
     ],
     cta: "Join the private group",
   },
+  { id: "indicators", title: "LHC Strategy Indicators", price: 35, perMonth: false, cta: "Get the indicators" },
+  { id: "strategy-monthly", title: "Monthly Strategy Access Subscription", price: 25, perMonth: true, cta: "Subscribe monthly" },
 ];
 
-// Announced offers: priced, tagged "Coming soon", no sign-up button yet.
-const UPCOMING_COURSES = [
-  { id: "indicators", title: "LHC Strategy Indicators", price: 35, monthly: false },
-  { id: "strategy-monthly", title: "Monthly Strategy Access Subscription", price: 25, monthly: true },
-];
 
 function CheckIcon({ className }: { className?: string }) {
   return (
@@ -355,7 +352,7 @@ function Index() {
              {t("Choose how you want to level up")}
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-             {t("Two coaching options built for traders who want structure, accountability and a process they can repeat.")}
+             {t("Coaching options built for traders who want structure, accountability and a process they can repeat.")}
           </p>
 
           <button
@@ -380,14 +377,17 @@ function Index() {
                   <h3 className="text-xl font-bold">{t(c.title)}</h3>
                   <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="text-2xl font-bold text-primary">${c.price}</span>
-                    {c.monthlyPrice && (
+                    {"perMonth" in c && c.perMonth && (
+                      <span className="text-[14px] text-foreground">/{t("month")}</span>
+                    )}
+                    {"monthlyPrice" in c && c.monthlyPrice && (
                       <span className="text-[14px] text-foreground">
                         {t("or")} ${c.monthlyPrice}/{t("month")}
                       </span>
                     )}
                   </div>
                   <ul className="mt-5 grid gap-3">
-                    {c.features.map((f) => (
+                    {("features" in c ? c.features : []).map((f) => (
                       <li key={t(f)} className="flex items-start gap-3 text-[15px] text-muted-foreground">
                         <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                         <span>{t(f)}</span>
@@ -403,21 +403,6 @@ function Index() {
                     <InstagramIcon className="h-4 w-4" />
                     {t(c.cta)}
                   </a>
-                </article>
-              ))}
-              {UPCOMING_COURSES.map((c) => (
-                <article key={c.id} className="rounded-2xl liquid-glass liquid-glass-sheen p-6 sm:p-8">
-                  <span className="inline-flex rounded-full border border-primary px-3 py-1 text-[12px] font-semibold uppercase tracking-[1.5px] text-primary">
-                    {t("Coming soon")}
-                  </span>
-                  <h3 className="mt-4 text-xl font-bold">{t(c.title)}</h3>
-                  <div className="mt-2 flex flex-wrap items-baseline gap-x-1">
-                    <span className="text-2xl font-bold text-primary">${c.price}</span>
-                    {c.monthly && <span className="text-[14px] text-foreground">/{t("month")}</span>}
-                  </div>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                    {t("Details will be announced soon.")}
-                  </p>
                 </article>
               ))}
             </div>
