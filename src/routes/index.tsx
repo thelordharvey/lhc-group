@@ -405,6 +405,9 @@ function Index() {
                   </a>
                 </article>
               ))}
+              <p className="text-[14px] leading-relaxed text-muted-foreground sm:col-span-2">
+                {t("Accepted payments: Solana, USDT (not on the TRX network), bank transfer and mobile money.")}
+              </p>
             </div>
           )}
         </div>
