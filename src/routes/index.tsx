@@ -355,6 +355,26 @@ function Index() {
              {t("Coaching options built for traders who want structure, accountability and a process they can repeat.")}
           </p>
 
+          <div className="mt-8 rounded-2xl liquid-glass liquid-glass-sheen p-5 sm:p-6">
+            <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-primary">
+              {t("Accepted payments")}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2.5">
+              {["Solana", "USDT", "Bank transfer", "Mobile money"].map((m) => (
+                <span
+                  key={m}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-4 py-2 text-[14px] font-semibold text-secondary-foreground"
+                >
+                  <CheckIcon className="h-4 w-4 text-primary" />
+                  {t(m)}
+                </span>
+              ))}
+            </div>
+            <p className="mt-3 text-[13px] text-muted-foreground">
+              {t("USDT is not accepted on the TRX network.")}
+            </p>
+          </div>
+
           <button
             type="button"
             onClick={() => setCoursesOpen((v) => !v)}
@@ -405,9 +425,6 @@ function Index() {
                   </a>
                 </article>
               ))}
-              <p className="text-[14px] leading-relaxed text-muted-foreground sm:col-span-2">
-                {t("Accepted payments: Solana, USDT (not on the TRX network), bank transfer and mobile money.")}
-              </p>
             </div>
           )}
         </div>
