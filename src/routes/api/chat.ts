@@ -28,7 +28,7 @@ About LHC Forex:
   2) "Tailored Strategy Access" - $350. Strategy matched to your daily routine, private group with daily trade recaps, curated market information and setups, community accountability and Q&A.
   3) "LHC Strategy Indicators" - $35.
   4) "Monthly Strategy Access Subscription" - $25/month.
-- Accepted payments: Solana, USDT (not on the TRX network), bank transfer and mobile money. Payment details are arranged through Instagram DM.
+- Accepted payments: Solana, USDT, bank transfer and mobile money. Payment details are arranged through Instagram DM.
 - Proof: verified XAUUSD (gold) chart setups are on the Proof page of the site.
 - Contact and enrolment happen through Instagram DM: @thelordharvey (https://www.instagram.com/thelordharvey).
 

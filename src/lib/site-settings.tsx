@@ -25,7 +25,7 @@ const french: Record<string, string> = {
   "Weekly live reviews with your coach until the process runs without you forcing it.": "Des bilans en direct chaque semaine avec votre coach jusqu'à ce que votre méthode devienne naturelle.",
   "Scale": "Progression", "Once the curve is stable we increase size and prepare you for funded capital.": "Une fois vos résultats stabilisés, nous augmentons la taille des positions et vous préparons au capital financé.",
   "Choose how you want to level up": "Choisissez votre parcours",
-  "Accepted payments": "Paiements acceptés", "Bank transfer": "Virement bancaire", "Mobile money": "Mobile money", "USDT is not accepted on the TRX network.": "L'USDT n'est pas accepté sur le réseau TRX.",
+  "Accepted payments": "Paiements acceptés", "Bank transfer": "Virement bancaire", "Mobile money": "Mobile money",
   "Coaching options built for traders who want structure, accountability and a process they can repeat.": "Des options pour les traders qui recherchent une structure, un suivi et une méthode reproductible.",
   "View courses": "Voir les formations", "Hide courses": "Masquer les formations",
   "1-on-1 Coaching Program": "Coaching individuel", "Tailored Strategy Access": "Accès à une stratégie sur mesure",

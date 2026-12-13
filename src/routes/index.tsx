@@ -370,9 +370,6 @@ function Index() {
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-[13px] text-muted-foreground">
-              {t("USDT is not accepted on the TRX network.")}
-            </p>
           </div>
 
           <button
