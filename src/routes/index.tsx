@@ -146,10 +146,10 @@ const COURSES = [
     price: 25,
     perMonth: true,
     features: [
-      "Full access to the LHC Discord server",
+      "Full access to the LH Collective Discord server",
       "The setups of the day",
       "The whole coaching ecosystem",
-      "Simple monthly payment",
+      "Daily trade recap",
     ],
     cta: "Subscribe monthly",
   },
