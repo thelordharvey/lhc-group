@@ -33,7 +33,7 @@ const french: Record<string, string> = {
   "Strategy matched to your daily routine": "Stratégie adaptée à votre quotidien", "Private group with daily trade recaps": "Groupe privé avec bilans de trades quotidiens", "Curated market information and setups": "Informations de marché et configurations sélectionnées", "Community accountability and Q&A": "Suivi collectif et questions-réponses",
   "Coming soon": "À venir", "Details will be announced soon.": "Les détails seront annoncés prochainement.",
   "LHC Strategy Indicators": "Indicateurs de la stratégie LHC", "Monthly Strategy Access Subscription": "Abonnement Strategy Access mensuel",
-  "Apply for 1-on-1": "Postuler au coaching individuel", "Join the private group": "Rejoindre le groupe privé", "Get the indicators": "Obtenir les indicateurs", "Subscribe monthly": "S'abonner au mois", "or": "ou", "month": "mois",
+  "Apply for 1-on-1": "Postuler au coaching individuel", "Join the private group": "Rejoindre le groupe privé", "Subscribe to the indicators": "S'abonner aux indicateurs", "Subscribe monthly": "S'abonner au mois", "or": "ou", "month": "mois",
   "Ready for consistent execution?": "Prêt à trader avec régularité ?", "Send a DM on Instagram and a LHC Forex coach will answer with your next step toward long-term financial growth.": "Envoyez un message sur Instagram : un coach LHC Forex vous indiquera la prochaine étape vers une progression durable.",
   "Coaching group": "Groupe de coaching",
   "Real charts from the coaching desk": "De vrais graphiques de notre équipe de coaching",
