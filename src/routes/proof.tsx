@@ -185,7 +185,7 @@ function ProofPage() {
               {language === "fr" ? "Les résultats de nos" : "The results of our"} <span className="text-primary">{language === "fr" ? "membres" : "members"}</span>
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted-foreground">
-              {language === "fr" ? "Les parcours, le travail et la progression partagés par les membres de LHC Forex." : "The journeys, work and progress shared by members of LHC Forex."}
+              {language === "fr" ? "Les parcours, le travail et la progression partagés par les membres de LH Collective." : "The journeys, work and progress shared by members of LH Collective."}
             </p>
             <Button asChild variant="link" className="mt-4 text-primary"><Link to="/"><ArrowLeft />{t("Back home")}</Link></Button>
           </header>
