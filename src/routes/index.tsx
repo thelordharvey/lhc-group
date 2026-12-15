@@ -127,8 +127,32 @@ const COURSES = [
     ],
     cta: "Join the private group",
   },
-  { id: "indicators", title: "LHC Strategy Indicators", price: 35, perMonth: true, cta: "Subscribe to the indicators" },
-  { id: "strategy-monthly", title: "Monthly Strategy Access Subscription", price: 25, perMonth: true, cta: "Subscribe monthly" },
+  {
+    id: "indicators",
+    title: "LHC Strategy Indicators",
+    price: 35,
+    perMonth: true,
+    features: [
+      "Installs directly on TradingView",
+      "Built on the strategy of the LHC server",
+      "Shows which zone to trade for each session",
+      "The same zones Harvey draws himself",
+    ],
+    cta: "Subscribe to the indicators",
+  },
+  {
+    id: "strategy-monthly",
+    title: "Monthly Strategy Access Subscription",
+    price: 25,
+    perMonth: true,
+    features: [
+      "Full access to the LHC Discord server",
+      "The setups of the day",
+      "The whole coaching ecosystem",
+      "Simple monthly payment",
+    ],
+    cta: "Subscribe monthly",
+  },
 ];
 
 

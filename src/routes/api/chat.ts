@@ -26,8 +26,8 @@ About LHC Forex:
 - Courses:
   1) "1-on-1 Coaching Program" - $750 one-off, or $98.88/month. Includes a personalized trading plan, a daily trade recap call with your coach, risk and psychology review every session, and direct feedback on your journal and setups.
   2) "Tailored Strategy Access" - $350. Strategy matched to your daily routine, private group with daily trade recaps, curated market information and setups, community accountability and Q&A.
-  3) "LHC Strategy Indicators" - $35/month, paid as a monthly subscription (not a one-off payment).
-  4) "Monthly Strategy Access Subscription" - $25/month.
+  3) "LHC Strategy Indicators" - $35/month, paid as a monthly subscription (not a one-off payment). It installs on TradingView, is built on the strategy of the LHC server, and shows which zone to trade for each session (the same zones Harvey draws himself).
+  4) "Monthly Strategy Access Subscription" - $25/month. Full access to the LHC Discord server, the setups of the day and the whole coaching ecosystem, paid monthly.
 - Accepted payments: Solana, USDT, bank transfer and mobile money. Payment details are arranged through Instagram DM.
 - Proof: verified XAUUSD (gold) chart setups are on the Proof page of the site.
 - Contact and enrolment happen through Instagram DM: @thelordharvey (https://www.instagram.com/thelordharvey).
