@@ -24,13 +24,41 @@ const SUGGESTIONS = [
   "How do I get started?",
 ];
 
+
+// Réponses fixes pour l'indicateur et le Strategy Access mensuel : elles ne dépendent d'aucun service d'IA
+// et ne révèlent jamais la stratégie elle-même.
+const IG = "@thelordharvey";
+function localAnswer(question: string, fr: boolean): string | null {
+  const q = question.toLowerCase();
+  const asksStrategy = /(bas[ée]e? sur|based on|sur quoi|quelle strat|which strat|what strat|r[èe]gles? de la strat|strategy rules|how (are|do) the zones)/.test(q);
+  if (asksStrategy && !/(access|acc[èe]s|abonn|mensuel|monthly)/.test(q)) {
+    return fr ? `La stratégie derrière l'indicateur est privée : ses règles et la façon dont les zones sont calculées ne sont pas partagées publiquement. Les membres l'apprennent dans l'accompagnement. Pour en savoir plus, écrivez en DM à ${IG} sur Instagram.` : `The strategy behind the indicator is private: its rules and how the zones are calculated are not shared publicly. Members learn it inside the program. To know more, DM ${IG} on Instagram.`;
+  }
+  if (/indicat/.test(q)) {
+    if (/(bas[ée]|based|r[èe]gles?|rules?|calcul|logique|logic|param[èe]tres?|settings?|concepts?|timeframe|unit[ée] de temps|quelle strat|which strat|what strat|strat[ée]gie utilis)/.test(q)) {
+      return fr
+        ? `La stratégie derrière l'indicateur est privée : ses règles et la façon dont les zones sont calculées ne sont pas partagées publiquement. Les membres l'apprennent dans l'accompagnement. Pour en savoir plus, écrivez en DM à ${IG} sur Instagram.`
+        : `The strategy behind the indicator is private: its rules and how the zones are calculated are not shared publicly. Members learn it inside the program. To know more, DM ${IG} on Instagram.`;
+    }
+    return fr
+      ? `C'est l'indicateur LHC Strategy. Il s'installe directement sur TradingView et vous montre, pour chaque session, la zone à trader. Ce sont les mêmes zones que celles que Harvey trace lui-même, et l'équipe a travaillé des mois dessus. L'idée : décider plus simplement, sans se noyer dans l'information. Il coûte 35 $/mois en abonnement mensuel. C'est une aide à la décision, sans garantie de résultats. Pour l'obtenir, écrivez en DM à ${IG} sur Instagram.`
+      : `It's the LHC Strategy indicator. It installs directly on TradingView and shows you, for each session, which zone to trade. These are the same zones Harvey draws himself, and the team spent months building it. The idea: decide more simply, without drowning in information. It costs $35/month as a monthly subscription. It is a decision aid, with no guarantee of results. To get it, DM ${IG} on Instagram.`;
+  }
+  if (/(strategy access|acc[èe]s strat|mensuel|monthly|abonnement|subscription)/.test(q)) {
+    return fr
+      ? `L'abonnement Strategy Access mensuel coûte 25 $/mois. Il comprend l'accès complet au serveur Discord LH Collective, les setups du jour, tout l'écosystème de l'accompagnement et un récap journalier des trades. Il existe aussi en paiement unique (Tailored Strategy Access, 350 $). Pour la facturation, l'annulation ou choisir la formule qui vous convient, écrivez en DM à ${IG} sur Instagram.`
+      : `The monthly Strategy Access subscription costs $25/month. It includes full access to the LH Collective Discord server, the setups of the day, the whole coaching ecosystem and a daily trade recap. It is also available as a one-time payment (Tailored Strategy Access, $350). For billing, cancellation or which form suits you, DM ${IG} on Instagram.`;
+  }
+  return null;
+}
+
 export function FaqChat() {
   const { t, language } = useSiteSettings();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const { messages, sendMessage, status, error } = useChat({
+  const { messages, sendMessage, setMessages, status, error } = useChat({
     transport: new DefaultChatTransport({
       api: "/api/chat",
       // On static hosts like Netlify there is no server, so use the Lovable-hosted endpoint.
@@ -55,6 +83,17 @@ export function FaqChat() {
   const send = (text: string) => {
     const value = text.trim();
     if (!value || isBusy) return;
+    const local = localAnswer(value, language === "fr");
+    if (local) {
+      const id = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : String(Math.random()));
+      setMessages((m) => [
+        ...m,
+        { id: id(), role: "user", parts: [{ type: "text", text: value }] },
+        { id: id(), role: "assistant", parts: [{ type: "text", text: local }] },
+      ]);
+      setInput("");
+      return;
+    }
     void sendMessage({ text: value }, { headers: { "X-LHC-Language": language } });
     setInput("");
     textareaRef.current?.focus();
