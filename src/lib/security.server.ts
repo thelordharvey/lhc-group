@@ -174,7 +174,7 @@ export const CSP = [
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://lhc-group.lovable.app",
+  "connect-src 'self' https://lhc-group.lovable.app https://lhc-mentor-ia.netlify.app",
   "frame-src 'none'",
   "upgrade-insecure-requests",
 ].join("; ");

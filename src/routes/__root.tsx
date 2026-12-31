@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LoadingScreen } from "../components/LoadingScreen";
+import { NewsletterGate } from "../components/NewsletterGate";
 import { SiteSettingsProvider } from "@/lib/site-settings";
 
 function NotFoundComponent() {
@@ -131,6 +132,7 @@ function RootComponent() {
         <LoadingScreen />
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <NewsletterGate />
       </SiteSettingsProvider>
     </QueryClientProvider>
   );
